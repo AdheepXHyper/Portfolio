@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Portfolio // The Engineer's Monolith</title>
+  <meta name="description" content="Personal developer portfolio, engineering workspace, and digital laboratory.">
+
+  <!-- Preconnect & Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Design System Core Architecture -->
+  <link rel="stylesheet" href="./design-system/tokens.css">
+  <link rel="stylesheet" href="./design-system/base.css">
+  <link rel="stylesheet" href="./design-system/components.css">
+  <link rel="stylesheet" href="./design-system/motion.css">
+</head>
+<body class="bg-grid-pattern">
+
+  <!-- ========================================================================
+       TOP HEADER & NAVIGATION BAR
+       ======================================================================== -->
+  <header class="header-bar">
+    <div class="container flex-between">
+      <!-- Monogram / Brand Identity -->
+      <a href="#overview" class="brand-mark">
+        <span class="badge badge-accent">// DEV</span>
+        <span class="brand-subtitle">PORTFOLIO</span>
+      </a>
+
+      <!-- Floating Navigation Dock Root -->
+      <div id="nav-root"></div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN APPLICATION LAYOUT
+       ======================================================================== -->
+  <main id="app">
+
+    <!-- 1. HERO SECTION // OPERATING CONSOLE (Mounted via src/components/Hero.js) -->
+    <section id="overview"></section>
+
+    <hr class="divider divider-gradient">
+
+    <!-- 2. ABOUT SECTION // IDENTITY & PHILOSOPHY (Mounted via src/components/About.js) -->
+    <section id="about" class="section"></section>
+
+    <hr class="divider divider-node">
+
+    <!-- 3. FLAGSHIP PROJECTS SECTION (Mounted via src/components/ProjectsSection.js) -->
+    <section id="projects" class="section"></section>
+
+    <hr class="divider divider-gradient">
+
+    <!-- 4. SKILLS & TECHNOLOGIES SECTION (Mounted via src/components/SkillsSection.js) -->
+    <section id="skills" class="section"></section>
+
+    <hr class="divider divider-node">
+
+    <!-- 5. LEARNING JOURNEY & CHANGELOG SECTION (Mounted via src/components/TimelineSection.js) -->
+    <section id="timeline" class="section"></section>
+
+    <hr class="divider divider-gradient">
+
+    <!-- 6. INTERACTIVE DEVELOPER CONSOLE (Mounted via src/components/TerminalSection.js) -->
+    <section id="terminal" class="section"></section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER DOCK ROOT
+       ======================================================================== -->
+  <div id="footer-root"></div>
+
+  <!-- Application Bootstrap -->
+  <script type="module" src="./src/app.js"></script>
+
+  <!-- Fallback loader for direct file:// execution when ES modules are blocked by local browser origin security -->
+  <script>
+    window.addEventListener('error', function(e) {
+      if (e.message && e.message.toLowerCase().includes('cors') || e.filename && e.filename.includes('file://')) {
+        console.warn('Note: If running directly via file:// and browser blocks module imports, serve with a local web server (e.g. npx serve or python -m http.server).');
+      }
+    });
+  </script>
+</body>
+</html>
